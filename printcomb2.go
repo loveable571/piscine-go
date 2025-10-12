@@ -1,25 +1,29 @@
-package student
+package main
 
 import "github.com/01-edu/z01"
 
 func PrintComb2() {
-	for a := 0; a <= 98; a++ {
-		for b := a + 1; b <= 99; b++ {
-			// Print first two-digit number
-			z01.PrintRune(rune('0' + a/10))
-			z01.PrintRune(rune('0' + a%10))
+	for i := 0; i <= 98; i++ {
+		for j := i + 1; j <= 99; j++ {
+			// Print first number (tens and units)
+			z01.PrintRune(rune('0' + i/10))
+			z01.PrintRune(rune('0' + i%10))
 			z01.PrintRune(' ')
 
-			// Print second two-digit number
-			z01.PrintRune(rune('0' + b/10))
-			z01.PrintRune(rune('0' + b%10))
+			// Print second number (tens and units)
+			z01.PrintRune(rune('0' + j/10))
+			z01.PrintRune(rune('0' + j%10))
 
-			// Don't print comma and space after the last combination
-			if a != 98 || b != 99 {
+			// Add comma and space if not the last combination
+			if i != 98 || j != 99 {
 				z01.PrintRune(',')
 				z01.PrintRune(' ')
 			}
 		}
 	}
 	z01.PrintRune('\n')
+}
+
+func main() {
+	PrintComb2()
 }
