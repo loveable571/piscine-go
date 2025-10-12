@@ -1,4 +1,4 @@
-package main
+package student
 
 import "github.com/01-edu/z01"
 
@@ -10,7 +10,6 @@ func PrintComb() {
 				z01.PrintRune(j)
 				z01.PrintRune(k)
 
-				// Don't print comma and space after the last combination
 				if i != '7' || j != '8' || k != '9' {
 					z01.PrintRune(',')
 					z01.PrintRune(' ')
@@ -19,8 +18,4 @@ func PrintComb() {
 		}
 	}
 	z01.PrintRune('\n')
-}
-
-func main() {
-	PrintComb()
 }
