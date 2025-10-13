@@ -3,11 +3,11 @@ package piscine
 import "github.com/01-edu/z01"
 
 func PrintNbr(n int) {
-	// Handle the special case of math.MinInt (-9223372036854775808)
+	// Handle the special case of the smallest negative number
 	if n == -9223372036854775808 {
 		z01.PrintRune('-')
-		PrintNbr(922337203685477580)
-		z01.PrintRune('8')
+		PrintNbr(9)
+		PrintNbr(223372036854775808)
 		return
 	}
 

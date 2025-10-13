@@ -1,1 +1,0 @@
-ls -lat --time=atime | grep -vE "^(d|total)|\.$|\.\.$" | awk 'NR>1 {print $9}' | while read -r entry; do [ -d "$entry" ] && echo "$entry/" || echo "$entry"; done | paste -sd,
