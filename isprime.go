@@ -1,16 +1,23 @@
-func IterativePower(nb int, power int) int {
-	if power < 0 {
-		return 0
+package piscine
+
+import "math"
+
+func IsPrime(nb int) bool {
+	if nb <= 1 {
+		return false
+	}
+	if nb == 2 {
+		return true
+	}
+	if nb%2 == 0 {
+		return false
 	}
 
-	if power == 0 {
-		return 1
+	limit := int(math.Sqrt(float64(nb)))
+	for i := 3; i <= limit; i += 2 {
+		if nb%i == 0 {
+			return false
+		}
 	}
-
-	result := 1
-	for i := 0; i < power; i++ {
-		result *= nb
-	}
-
-	return result
+	return true
 }
