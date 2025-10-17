@@ -1,4 +1,4 @@
-package main
+package piscine
 
 func FirstRune(s string) rune {
 	for _, r := range s {
