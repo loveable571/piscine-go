@@ -1,8 +1,9 @@
 package piscine
 
-func FirstRune(s string) rune {
+func LastRune(s string) rune {
+	var last rune
 	for _, r := range s {
-		return r
+		last = r
 	}
-	return 0
+	return last
 }
