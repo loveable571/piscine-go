@@ -1,6 +1,10 @@
 package piscine
 
 func LastRune(s string) rune {
-	// Get the last character of the string as a rune
-	return rune(s[len(s)-1])
+	if len(s) == 0 {
+		return 0
+	}
+
+	runes := []rune(s)
+	return runes[len(runes)-1]
 }
