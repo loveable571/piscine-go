@@ -2,13 +2,14 @@ package main
 
 import (
 	"os"
+	"path/filepath"
 
 	"github.com/01-edu/z01"
 )
 
 func main() {
-	// os.Args[0] is the program name
-	programName := os.Args[0]
+	// Get the program name (last part of the path)
+	programName := filepath.Base(os.Args[0])
 
 	// Loop through each character of the program name and print it
 	for _, r := range programName {
