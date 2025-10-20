@@ -1,0 +1,81 @@
+package main
+
+import (
+	"os"
+)
+
+func main() {
+	args := os.Args[1:]
+
+	if len(args) == 0 || args[0] == "--help" || args[0] == "-h" {
+		printHelp()
+		return
+	}
+
+	var insertStr string
+	var order bool
+	var mainStr string
+
+	// Parse flags
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
+
+		// Check for --insert or -i
+		if len(arg) > 9 && arg[:9] == "--insert=" {
+			insertStr = arg[9:]
+		} else if arg == "-i" && i+1 < len(args) {
+			insertStr = args[i+1]
+			i++ // Skip next argument
+		} else if arg == "--order" || arg == "-o" {
+			order = true
+		} else if arg != "--insert" && arg != "-i" && arg != "--order" && arg != "-o" {
+			// This should be the main string
+			if mainStr == "" {
+				mainStr = arg
+			}
+		}
+	}
+
+	// If no main string found, use empty string
+	if mainStr == "" && insertStr != "" {
+		mainStr = ""
+	}
+
+	// Apply insert if specified
+	if insertStr != "" {
+		mainStr += insertStr
+	}
+
+	// Apply order if specified
+	if order {
+		mainStr = sortString(mainStr)
+	}
+
+	// Print result
+	if mainStr != "" {
+		os.Stdout.WriteString(mainStr + "\n")
+	}
+}
+
+func sortString(s string) string {
+	runes := []rune(s)
+	for i := 0; i < len(runes); i++ {
+		for j := i + 1; j < len(runes); j++ {
+			if runes[i] > runes[j] {
+				runes[i], runes[j] = runes[j], runes[i]
+			}
+		}
+	}
+	return string(runes)
+}
+
+func printHelp() {
+	helpText := `--insert
+  -i
+	 This flag inserts the string into the string passed as argument.
+--order
+  -o
+	 This flag will behave like a boolean, if it is called it will order the argument.
+`
+	os.Stdout.WriteString(helpText)
+}s
