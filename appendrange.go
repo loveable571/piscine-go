@@ -1,18 +1,12 @@
 package main
 
-func AppendRange(min, max int) []int {
-	// If min is greater than or equal to max, return nil slice
-	if min >= max {
-		return nil
-	}
+import (
+	"fmt"
+	"piscine" // if piscine is in your GOPATH
+)
 
-	// Create an empty slice
-	var result []int
-
-	// Append values from min to max-1
-	for i := min; i < max; i++ {
-		result = append(result, i)
-	}
-
-	return result
+func main() {
+	fmt.Println(piscine.AppendRange(5, 10)) // [5 6 7 8 9]
+	fmt.Println(piscine.AppendRange(10, 5)) // []
+	fmt.Println(piscine.AppendRange(5, 5))  // []
 }
