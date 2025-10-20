@@ -1,3 +1,5 @@
+package main
+
 func AppendRange(min, max int) []int {
 	// If min is greater than or equal to max, return nil slice
 	if min >= max {
