@@ -70,12 +70,10 @@ func sortString(s string) string {
 }
 
 func printHelp() {
-	helpText := `--insert
-  -i
-	 This flag inserts the string into the string passed as argument.
---order
-  -o
-	 This flag will behave like a boolean, if it is called it will order the argument.
-`
-	os.Stdout.WriteString(helpText)
-}s
+	os.Stdout.WriteString("--insert\n")
+	os.Stdout.WriteString("  -i\n")
+	os.Stdout.WriteString("         This flag inserts the string into the string passed as argument.\n")
+	os.Stdout.WriteString("--order\n")
+	os.Stdout.WriteString("  -o\n")
+	os.Stdout.WriteString("         This flag will behave like a boolean, if it is called it will order the argument.\n")
+}
