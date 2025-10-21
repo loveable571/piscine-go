@@ -8,5 +8,6 @@ func MakeRange(min, max int) []int {
 	for i := 0; i < len(result); i++ {
 		result[i] = min + i
 	}
+
 	return result
 }
