@@ -17,6 +17,6 @@ func FoodDeliveryTime(order string) int {
 		return item.Preptime
 	}
 
-	// Panic with the error message for invalid items
+	// Panic with the error message "404" for invalid items
 	panic("404")
 }
