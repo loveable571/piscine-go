@@ -1,22 +1,22 @@
 package piscine
 
-type Food struct {
-	Preptime int
+type food struct {
+	preptime int
 }
 
 func FoodDeliveryTime(order string) int {
-	// Create menu
-	menu := map[string]Food{
-		"burger":  {Preptime: 15},
-		"chips":   {Preptime: 10},
-		"nuggets": {Preptime: 12},
+	// Create a map of food items with their preparation times
+	menu := map[string]food{
+		"burger":  {preptime: 15},
+		"chips":   {preptime: 10},
+		"nuggets": {preptime: 12},
 	}
 
-	// Check if the ordered item exists in the menu
+	// Check if the order exists in the menu
 	if item, exists := menu[order]; exists {
-		return item.Preptime
+		return item.preptime
 	}
 
-	// Panic with the error message "404" for invalid items
-	panic("404")
+	// Return 404 if item doesn't exist
+	return 404
 }
