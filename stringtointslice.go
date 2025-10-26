@@ -1,7 +1,10 @@
 package piscine
 
 func StringToIntSlice(str string) []int {
-	// Convert string to rune slice first to handle Unicode characters properly
+	if str == "" {
+		return nil
+	}
+
 	runes := []rune(str)
 	result := make([]int, len(runes))
 
