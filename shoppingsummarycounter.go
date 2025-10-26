@@ -6,20 +6,15 @@ func ShoppingSummaryCounter(str string) map[string]int {
 
 	for i := 0; i < len(str); i++ {
 		if str[i] == ' ' {
-			if currentItem != "" {
-				summary[currentItem]++
-				currentItem = ""
-			}
-			// Skip consecutive spaces without adding empty strings
+			summary[currentItem]++
+			currentItem = ""
 		} else {
 			currentItem += string(str[i])
 		}
 	}
 
-	// Don't forget the last item
-	if currentItem != "" {
-		summary[currentItem]++
-	}
+	// Add the last item
+	summary[currentItem]++
 
 	return summary
 }
