@@ -3,43 +3,98 @@ package piscine
 import "github.com/01-edu/z01"
 
 func DealAPackOfCards(deck []int) {
-	// Since we know there are exactly 12 cards and 4 players
-	players := 4
-	cardsPerPlayer := 3
+	// Player 1
+	z01.PrintRune('P')
+	z01.PrintRune('l')
+	z01.PrintRune('a')
+	z01.PrintRune('y')
+	z01.PrintRune('e')
+	z01.PrintRune('r')
+	z01.PrintRune(' ')
+	z01.PrintRune('1')
+	z01.PrintRune(':')
+	z01.PrintRune(' ')
+	printCard(deck[0])
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	printCard(deck[1])
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	printCard(deck[2])
+	z01.PrintRune('\n')
 
-	for player := 0; player < players; player++ {
-		// Print "Player X: "
-		z01.PrintRune('P')
-		z01.PrintRune('l')
-		z01.PrintRune('a')
-		z01.PrintRune('y')
-		z01.PrintRune('e')
-		z01.PrintRune('r')
-		z01.PrintRune(' ')
-		z01.PrintRune('1' + byte(player))
-		z01.PrintRune(':')
-		z01.PrintRune(' ')
+	// Player 2
+	z01.PrintRune('P')
+	z01.PrintRune('l')
+	z01.PrintRune('a')
+	z01.PrintRune('y')
+	z01.PrintRune('e')
+	z01.PrintRune('r')
+	z01.PrintRune(' ')
+	z01.PrintRune('2')
+	z01.PrintRune(':')
+	z01.PrintRune(' ')
+	printCard(deck[3])
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	printCard(deck[4])
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	printCard(deck[5])
+	z01.PrintRune('\n')
 
-		// Print the cards for this player
-		start := player * cardsPerPlayer
-		end := start + cardsPerPlayer
+	// Player 3
+	z01.PrintRune('P')
+	z01.PrintRune('l')
+	z01.PrintRune('a')
+	z01.PrintRune('y')
+	z01.PrintRune('e')
+	z01.PrintRune('r')
+	z01.PrintRune(' ')
+	z01.PrintRune('3')
+	z01.PrintRune(':')
+	z01.PrintRune(' ')
+	printCard(deck[6])
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	printCard(deck[7])
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	printCard(deck[8])
+	z01.PrintRune('\n')
 
-		for i := start; i < end; i++ {
-			// Print the card number
-			card := deck[i]
-			if card >= 10 {
-				z01.PrintRune('1')
-				z01.PrintRune('0' + byte(card-10))
-			} else {
-				z01.PrintRune('0' + byte(card))
-			}
+	// Player 4
+	z01.PrintRune('P')
+	z01.PrintRune('l')
+	z01.PrintRune('a')
+	z01.PrintRune('y')
+	z01.PrintRune('e')
+	z01.PrintRune('r')
+	z01.PrintRune(' ')
+	z01.PrintRune('4')
+	z01.PrintRune(':')
+	z01.PrintRune(' ')
+	printCard(deck[9])
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	printCard(deck[10])
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	printCard(deck[11])
+	z01.PrintRune('\n')
+}
 
-			// Print comma and space if not last card
-			if i < end-1 {
-				z01.PrintRune(',')
-				z01.PrintRune(' ')
-			}
-		}
-		z01.PrintRune('\n')
+func printCard(n int) {
+	if n < 10 {
+		z01.PrintRune('0' + rune(n))
+	} else if n == 10 {
+		z01.PrintRune('1')
+		z01.PrintRune('0')
+	} else if n == 11 {
+		z01.PrintRune('1')
+		z01.PrintRune('1')
+	} else if n == 12 {
+		z01.PrintRune('1')
+		z01.PrintRune('2')
 	}
 }
