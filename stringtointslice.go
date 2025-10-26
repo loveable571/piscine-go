@@ -1,9 +1,12 @@
 package piscine
 
 func StringToIntSlice(str string) []int {
-	result := make([]int, len(str))
-	for i, char := range str {
-		result[i] = int(char)
+	// Convert string to rune slice first to handle Unicode characters properly
+	runes := []rune(str)
+	result := make([]int, len(runes))
+
+	for i, r := range runes {
+		result[i] = int(r)
 	}
 	return result
 }
