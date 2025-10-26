@@ -1,17 +1,33 @@
+package piscine
+
 func Unmatch(a []int) int {
-	// Create a map to count occurrences of each number
-	count := make(map[int]int)
+	// Create a slice to track paired status
+	paired := make([]bool, len(a))
 
-	for _, num := range a {
-		count[num]++
-	}
+	// Try to pair each element with another identical element
+	for i := 0; i < len(a); i++ {
+		if paired[i] {
+			continue // Skip if already paired
+		}
 
-	// Find the number that appears an odd number of times
-	for num, freq := range count {
-		if freq%2 != 0 {
-			return num
+		foundPair := false
+		// Look for a matching pair starting from the next position
+		for j := i + 1; j < len(a); j++ {
+			if !paired[j] && a[i] == a[j] {
+				// Found a pair, mark both as paired
+				paired[i] = true
+				paired[j] = true
+				foundPair = true
+				break
+			}
+		}
+
+		// If no pair was found for this element, return it
+		if !foundPair {
+			return a[i]
 		}
 	}
-	// If all numbers have pairs (even counts), return -1
+
+	// If all elements were paired, return -1
 	return -1
 }
