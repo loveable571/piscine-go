@@ -1,4 +1,4 @@
-package yourpackage
+package main
 
 // Rot14 takes a string and returns a new string with each letter transformed by ROT14
 func Rot14(s string) string {
