@@ -1,7 +1,7 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	// First, count non-space characters
+	// Count non-space characters
 	nonSpaceCount := 0
 	for i := 0; i < len(str); i++ {
 		if str[i] != ' ' {
@@ -15,34 +15,36 @@ func LoafOfBread(str string) string {
 
 	result := ""
 	count := 0
-	i := 0
-	skipNext := false
+	charsAdded := 0
 
-	for i < len(str) {
-		if skipNext {
-			if str[i] != ' ' {
-				skipNext = false
-			}
-			i++
+	for i := 0; i < len(str); i++ {
+		if str[i] == ' ' {
 			continue
 		}
 
-		if str[i] == ' ' {
-			i++
+		if charsAdded > 0 && charsAdded%6 == 0 {
+			// Skip this character (every 6th non-space character gets skipped)
 			continue
 		}
 
 		result += string(str[i])
 		count++
+		charsAdded++
 
-		if count == 5 {
-			if i+1 < len(str) {
-				result += " "
+		if count == 5 && i < len(str)-1 {
+			// Check if there are more non-space characters after this group
+			hasMore := false
+			for j := i + 1; j < len(str); j++ {
+				if str[j] != ' ' {
+					hasMore = true
+					break
+				}
 			}
-			count = 0
-			skipNext = true
+			if hasMore {
+				result += " "
+				count = 0
+			}
 		}
-		i++
 	}
 
 	return result + "\n"
